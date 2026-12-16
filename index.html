@@ -1,71 +1,238 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MD KAIF NEWS STUDIO PRO V3</title><style>
-:root{--bg:#080e19;--p:#111d2e;--line:#30445f;--muted:#9aacc2;--red:#e52b3d;--blue:#087fbd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f6ff;font:14px Arial}header{position:sticky;top:0;background:#0b1422;border-bottom:1px solid var(--line);padding:13px 18px;display:flex;justify-content:space-between;z-index:3}button{background:#1b2d45;color:white;border:1px solid #405875;border-radius:7px;padding:8px 11px;cursor:pointer}button.primary{background:linear-gradient(120deg,#ed2939,#a8172b);border:0;font-weight:bold}button:disabled{opacity:.5}main{max-width:1500px;margin:auto;padding:14px}.layout{display:grid;grid-template-columns:260px minmax(350px,1fr) 300px;gap:12px}.panel{background:var(--p);border:1px solid var(--line);border-radius:10px;margin-bottom:11px;overflow:hidden}.ph{padding:11px;border-bottom:1px solid var(--line);font-weight:bold}.pb{padding:11px}.muted,.help{color:var(--muted);font-size:11px}.field{margin:9px 0}.field label{display:block;font-size:10px;color:#bacbe0;font-weight:bold;margin-bottom:5px}.field input:not([type=file]):not([type=range]):not([type=color]),textarea,select{width:100%;padding:8px;background:#091321;color:white;border:1px solid #354d6b;border-radius:6px}.field textarea{min-height:55px}.upload{display:block;text-align:center;padding:9px;border:1px dashed #58708d;border-radius:7px;color:#c8eaff;cursor:pointer;font-size:11px}.upload input{display:none}.hint{font-size:9px;color:var(--muted);overflow-wrap:anywhere}.tpls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tpl{padding:0;text-align:left;overflow:hidden}.tpl i{display:block;padding:12px 5px;background:linear-gradient(120deg,#0d2948,#d72a3b);font-style:normal;font-size:9px;font-weight:bold}.tpl b{display:block;padding:5px;font-size:10px}.tpl.active{outline:2px solid #e9bd58}.preview{min-height:360px;background:radial-gradient(#1b304c,#070b12);display:grid;place-items:center;padding:12px}.stage{width:min(100%,760px);aspect-ratio:16/9;position:relative;overflow:hidden;background:#142e4c;isolation:isolate}.stage.portrait{width:min(100%,340px);aspect-ratio:9/16}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030b1bdd,transparent),linear-gradient(0deg,#020711,transparent 75%)}.tag,.live{position:absolute;top:5%;padding:5px 9px;background:var(--red);font-weight:bold;font-size:clamp(8px,1.2vw,14px)}.tag{left:4%}.live{right:4%}.headline{position:absolute;left:4%;right:34%;bottom:24%;font-size:clamp(17px,3.2vw,40px);font-weight:1000;text-transform:uppercase;text-shadow:0 3px 8px #000}.sub{position:absolute;left:4%;right:34%;bottom:14%;font-weight:bold;font-size:clamp(9px,1.3vw,16px)}.strap{position:absolute;bottom:7%;height:7%;left:0;right:0;background:var(--red);padding:1.5% 4%;font-weight:bold}.ticker{position:absolute;bottom:0;height:7%;background:#07111f;left:0;right:0;overflow:hidden;white-space:nowrap;padding:1.5%;font-size:clamp(8px,1vw,12px)}.ticker b{background:#087fbd;padding:2%}.ticker span{display:inline-block;animation:scroll 17s linear infinite}@keyframes scroll{to{transform:translateX(-45%)}}.anchor{position:absolute;right:4%;bottom:16%;height:60%;max-width:43%;object-fit:contain}.stage.portrait .headline{left:5%;right:5%;bottom:27%;font-size:clamp(20px,5vw,34px)}.stage.portrait .sub{left:5%;right:5%;bottom:19%}.stage.portrait .anchor{height:42%;bottom:29%;max-width:75%}.stage.portrait .strap{bottom:9%;height:6%}.stage.portrait .ticker{height:9%}.caption{position:absolute;bottom:16%;left:6%;right:6%;background:#000b;padding:6px;text-align:center;font-weight:bold;text-shadow:0 2px 5px #000}.lanes{padding:10px}.track{display:flex;gap:8px;margin:8px 0;align-items:center}.track strong{width:90px;font-size:10px}.lane{display:flex;gap:5px;min-height:48px;flex:1;overflow:auto;background:repeating-linear-gradient(90deg,#0b1728 0 48px,#172943 49px 50px);padding:4px;border:1px solid #344a65;border-radius:6px}.clip{min-width:100px;max-width:210px;flex:1;padding:6px;background:#087fbd;border:1px solid #69c8f2;border-radius:5px;font-size:9px;cursor:grab}.clip.voice{background:#7444a8}.clip.music{background:#147451}.clip.photo{background:#a46b20}.clip.sel{outline:2px solid #ffd46c}.clip small{display:block;margin-top:5px}.notice{padding:8px;background:#142c45;color:#bfe3ff;border-radius:6px;font-size:10px;margin:7px 0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions>*{flex:1}.progress{height:7px;background:#26374e;border-radius:8px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:0;background:#21a9e3}.subline{display:flex;gap:6px}.subline>*{flex:1;min-width:0}.item{padding:6px;margin:5px 0;background:#0b1727;border:1px solid #30445f;border-radius:5px;font-size:10px;display:flex;justify-content:space-between}.right .panel{margin-bottom:10px}footer{text-align:center;color:#71849d;font-size:10px;padding:15px}#toast{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#18314e;padding:10px;border:1px solid #58799b;border-radius:8px;z-index:10}@media(max-width:1100px){.layout{grid-template-columns:240px 1fr}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}}@media(max-width:700px){.layout{grid-template-columns:1fr}.right{display:block;grid-column:auto}.preview{min-height:260px}header{padding:10px;font-size:11px}}
-</style></head><body>
-<header><b>🟥 MD KAIF NEWS STUDIO <small style="color:#9aacc2"> PRO · VERSION 3.0</small></b><div class="actions" style="flex:0 1 auto"><button id="new">New</button><button id="open">Open Project</button><button id="save">Save Project</button><button class="primary" id="renderTop">Render Video</button></div></header>
-<main><h2>Newsroom Production Workspace</h2><p class="muted">Multi-clip timeline · transitions · independent audio tracks · captions · project backup</p><div class="layout">
-<aside>
-<section class="panel"><div class="ph">01 · 15 News Templates</div><div class="pb"><div class="tpls" id="tpls"></div><div class="field"><label>FORMAT</label><div class="actions"><button data-ratio="landscape">16:9</button><button data-ratio="portrait">9:16</button></div></div></div></section>
-<section class="panel"><div class="ph">02 · News Text & Branding</div><div class="pb">
-<div class="field"><label>TOP LABEL</label><input id="tag" value="BREAKING NEWS"></div><div class="field"><label>HEADLINE</label><textarea id="headline">YOUR BIG NEWS HEADLINE GOES HERE</textarea></div><div class="field"><label>SUMMARY</label><textarea id="summary">Add the details of your report here.</textarea></div><div class="field"><label>LOWER THIRD</label><input id="strap" value="BREAKING NEWS"></div><div class="field"><label>SCROLLING TICKER</label><textarea id="tickerText">Your latest news update · MD KAIF NEWS STUDIO ·</textarea></div>
-<div class="field"><label>CHANNEL LOGO</label><label class="upload">Upload logo<input id="logo" type="file" accept="image/*"></label><div class="hint" id="logoHint">No logo</div></div><div class="field"><label>CUSTOM FONT</label><label class="upload">Upload TTF / OTF / WOFF<input id="font" type="file" accept=".ttf,.otf,.woff,.woff2"></label><div class="hint" id="fontHint">System font</div></div>
-<div class="subline"><div class="field"><label>HEADLINE COLOR</label><input id="headColor" type="color" value="#ffffff"></div><div class="field"><label>STRAP COLOR</label><input id="strapColor" type="color" value="#e52b3d"></div></div>
-</div></section>
-</aside>
-<section>
-<section class="panel"><div class="ph">03 · Live Preview Monitor <span class="muted" id="previewStatus">Ready</span></div><div class="preview"><div class="stage" id="stage"><video class="bg" id="pvVideo" muted playsinline></video><img class="bg" id="pvImage"><div class="shade"></div><div class="tag" id="pvTag">BREAKING NEWS</div><div class="live">● LIVE</div><img id="pvLogo" style="position:absolute;left:4%;top:14%;max-width:17%;max-height:12%;display:none"><video class="anchor" id="pvAnchor" muted playsinline></video><div class="headline" id="pvHeadline">YOUR BIG NEWS HEADLINE GOES HERE</div><div class="sub" id="pvSub">Add the details of your report here.</div><div class="strap" id="pvStrap">BREAKING NEWS</div><div class="ticker"><b>TOP NEWS</b> <span id="pvTicker">Your latest news update · MD KAIF NEWS STUDIO ·</span></div><div class="caption" id="pvCaption" style="display:none"></div></div></div><div class="pb actions"><button id="play">▶ Preview selected clip</button><button id="pause">Ⅱ Pause</button></div></section>
-<section class="panel"><div class="ph">04 · Drag & Drop Timeline</div><div class="pb"><p class="help">Add multiple files. Drag clips to reorder. Click a clip to edit its duration, transition and volume.</p>
-<div class="track"><strong>VIDEO / PHOTO</strong><div class="lane" id="visualLane">Add visual clips below</div></div><div class="track"><strong>VOICE-OVER</strong><div class="lane" id="voiceLane">Add voice tracks</div></div><div class="track"><strong>MUSIC</strong><div class="lane" id="musicLane">Add background music</div></div>
-<div class="actions"><button id="addVisual">＋ Video / Photo</button><button id="addVoice">＋ Voice-over</button><button id="addMusic">＋ Music</button><button id="clear">Clear Timeline</button></div>
-<div id="editor" class="notice" style="display:none"><b id="editName">Clip</b><div class="subline"><div class="field"><label>Duration (sec)</label><input id="duration" type="number" min="1" max="180" value="5"></div><div class="field"><label>Transition to next</label><select id="transition"><option value="cut">Cut</option><option value="fade">Fade</option><option value="wipe">Wipe</option></select></div><div class="field"><label>Clip volume %</label><input id="clipVolume" type="number" min="0" max="100" value="100"></div><button id="apply">Apply</button><button id="remove">Remove</button></div></div><div class="muted" id="timelineInfo">0 visual clips · 0 seconds</div>
-</div></section>
-<section class="panel"><div class="ph">05 · Subtitle Studio</div><div class="pb"><div class="subline"><div class="field"><label>Caption line</label><input id="captionText" placeholder="Type subtitle"></div><div class="field"><label>Start sec</label><input id="captionStart" type="number" value="0"></div><button id="addCaption">Add</button></div><div id="captions"></div><div class="actions"><button id="autoCaption">🎙 Live auto-caption</button><button id="stopCaption">Stop microphone</button></div><label class="upload">Import SRT / VTT subtitle file<input id="srt" type="file" accept=".srt,.vtt"></label><div class="notice">Auto-caption uses live browser microphone speech recognition (Hindi). It does not automatically transcribe an already uploaded video/audio file. SRT/VTT import or manual captions can be used for existing media.</div></div></section>
-</section>
-<aside class="right">
-<section class="panel"><div class="ph">06 · Media Library</div><div class="pb">
-<div class="field"><label>VIDEO / PHOTO FILES (MULTIPLE)</label><label class="upload">Choose clips<input id="visualFiles" type="file" accept="video/*,image/*" multiple></label><div class="hint" id="visualHint">0 files</div></div><div class="field"><label>VOICE-OVER AUDIO</label><label class="upload">Choose voice files<input id="voiceFiles" type="file" accept="audio/*" multiple></label><div class="hint" id="voiceHint">0 files</div></div><div class="field"><label>BACKGROUND MUSIC</label><label class="upload">Choose music files<input id="musicFiles" type="file" accept="audio/*" multiple></label><div class="hint" id="musicHint">0 files</div></div><div class="field"><label>ANCHOR / PRESENTER OVERLAY</label><label class="upload">Choose presenter video<input id="anchorFile" type="file" accept="video/*"></label><div class="hint" id="anchorHint">No presenter</div></div>
-<div class="field"><label>VOICE VOLUME <span id="voiceLabel">100%</span></label><input id="voiceVol" type="range" min="0" max="100" value="100" style="width:100%"></div><div class="field"><label>MUSIC VOLUME <span id="musicLabel">30%</span></label><input id="musicVol" type="range" min="0" max="100" value="30" style="width:100%"></div>
-</div></section>
-<section class="panel"><div class="ph">07 · Export Studio</div><div class="pb"><div class="field"><label>RESOLUTION</label><select id="resolution"><option value="1280">720p HD</option><option value="1920">1080p Full HD</option></select></div><div class="field"><label>MAX VIDEO DURATION (SEC)</label><input id="maxDuration" type="number" min="5" max="300" value="30"></div><button class="primary" id="render" style="width:100%">Render & Download</button><div class="progress"><i id="progress"></i></div><div class="muted" id="renderStatus">Ready</div><button id="mp4" style="width:100%;margin-top:8px" disabled>Convert last render to MP4</button><p class="help">Browser export creates MP4 only if native recording supports it; otherwise WebM is downloaded. FFmpeg conversion requires internet, memory and browser support.</p></div></section>
-</aside></div></main><footer>MD KAIF NEWS STUDIO PRO V3 · Keep a backup of your original media files.</footer><div id="toast"></div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD KAIF NEWS STUDIO</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2d;--panel2:#17233b;--line:#263957;--gold:#ffd21c;--red:#e51d2a;--blue:#0878ff;--text:#f5f7ff;--muted:#9eacc7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#19366a 0,#080d1b 48%);color:var(--text);font:14px/1.4 Inter,Segoe UI,Arial,sans-serif}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #263957;background:#091226eF;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.brandmark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0ba7ff,#062d84);border:2px solid #9be6ff;box-shadow:0 0 18px #0878ff}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:1.6px}
+.header-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid #355078;border-radius:20px;padding:7px 12px;color:#c8d7f4;font-size:12px}
+@keyframes livePulse{0%,100%{box-shadow:0 0 5px #ff263b;filter:brightness(1)}50%{box-shadow:0 0 24px #ff263b;filter:brightness(1.35)}}
+@keyframes breakingGlow{0%,100%{filter:brightness(1);box-shadow:inset 0 0 0 #fff}50%{filter:brightness(1.45);box-shadow:inset 0 0 24px #fff7}}
+@keyframes shine{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+button,.filebtn{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;font-weight:800;color:white;background:#253b60}button:hover,.filebtn:hover{filter:brightness(1.15)}.primary{background:linear-gradient(135deg,#ffcf18,#f08b00);color:#151515}.export{background:linear-gradient(135deg,#ef2636,#a4001b)}.layout{display:grid;grid-template-columns:245px minmax(400px,1fr) 310px;gap:14px;padding:14px;max-width:1700px;margin:auto;min-height:calc(100vh - 68px)}
+.panel{background:linear-gradient(180deg,#121e34,#0d1628);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 12px 35px #0005}.panelhead{padding:14px 15px;border-bottom:1px solid var(--line);font-weight:900;letter-spacing:.4px;display:flex;justify-content:space-between;align-items:center}.panelbody{padding:13px}
+.template-list{display:grid;gap:10px}.template{display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:center;padding:8px;border:1px solid #293d5d;background:#101b30;border-radius:9px;cursor:pointer;text-align:left;color:white}.template.active{border:2px solid var(--gold);background:#1a2b49;box-shadow:0 0 14px #ffca1830}.thumb{width:66px;aspect-ratio:9/16;border-radius:5px;background:linear-gradient(145deg,#102c62,#07132b 55%,#b00818);position:relative;overflow:hidden;border:1px solid #8abaff}.thumb.wide{aspect-ratio:16/9}.thumb:before{content:"";position:absolute;inset:12% 8% 32%;background:linear-gradient(135deg,#087dff,#0b1d46 55%,#ffbd18);border:2px solid #d7eaff}.thumb:after{content:"";position:absolute;bottom:8%;left:7%;right:7%;height:18%;background:linear-gradient(90deg,#c30017,#ffcf19);border:1px solid white}.template b{display:block;font-size:12px}.template small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.center{display:flex;flex-direction:column;gap:12px;min-width:0}.previewpanel{flex:1;min-height:600px;display:flex;flex-direction:column}.previewtop{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line);gap:10px}.previewarea{flex:1;display:flex;justify-content:center;align-items:center;padding:16px;background:radial-gradient(ellipse,#172b4c,#070d19 70%);min-height:480px;overflow:hidden}.canvas-wrap{max-height:calc(100vh - 190px);max-width:100%;display:flex;align-items:center;justify-content:center}.canvas-wrap canvas{display:block;max-width:100%;max-height:calc(100vh - 190px);width:auto;height:auto;border:1px solid #5e8cc7;box-shadow:0 0 35px #0878ff45;border-radius:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{font-size:11px;padding:8px 10px}.section{border-bottom:1px solid #263957;padding:13px 0}.section:first-child{padding-top:0}.section:last-child{border:0;padding-bottom:0}.section h3{margin:0 0 10px;font-size:12px;color:#ffd83d;text-transform:uppercase;letter-spacing:.8px}
+label{display:block;color:#bdcbe2;font-size:11px;margin:9px 0 5px}input[type=text],textarea,select{width:100%;border:1px solid #314768;background:#091326;color:#fff;border-radius:7px;padding:9px;font:12px Arial;outline:none}textarea{min-height:58px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#3b9cff}input[type=file]{width:100%;font-size:11px;color:#aebdd6}input[type=color]{width:36px;height:27px;border:0;background:none;padding:0;vertical-align:middle}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:10px;color:#91a4c5;margin-top:6px}.checkrow{display:flex;gap:7px;align-items:center;font-size:11px;color:#bdcbe2;margin-top:8px}.checkrow input{accent-color:#ffcc19}.status{font-size:11px;color:#9fb4d6}.bottomnote{padding:10px 14px;color:#9aaccb;font-size:10px;border-top:1px solid #263957}
+@media(max-width:1100px){.layout{grid-template-columns:210px 1fr}.rightpanel{grid-column:1/-1}.rightpanel .panelbody{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.rightpanel .section{border:0}}
+@media(max-width:700px){header{padding:0 10px}.header-actions .pill{display:none}.layout{display:flex;flex-direction:column;padding:8px}.template-list{grid-template-columns:repeat(2,1fr)}.template{grid-template-columns:48px 1fr}.thumb{width:48px}.previewpanel{min-height:480px}.previewarea{min-height:360px}.canvas-wrap canvas{max-height:55vh}.rightpanel .panelbody{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brandmark">🌐</div><div>MD KAIF <span style="color:#fff">NEWS STUDIO</span><small>NEWS VIDEO CREATOR</small></div></div>
+ <div class="header-actions"><span class="pill">● LOCAL EDITOR</span><span class="pill" id="ratioPill">9:16 • 1080×1920</span><button class="primary" id="previewBtn">↻ Preview</button><button class="export" id="exportBtn">⬇ EXPORT VIDEO</button></div>
+</header>
+<div class="layout">
+ <aside class="panel">
+  <div class="panelhead">🎬 TEMPLATES <span class="status">08</span></div>
+  <div class="panelbody"><div class="template-list" id="templateList"></div>
+   <div class="hint" style="margin-top:14px">Template चुनें। सभी डिजाइन की जगह और साइज लॉक हैं।</div>
+  </div>
+ </aside>
+ <main class="center">
+  <section class="panel previewpanel">
+   <div class="previewtop"><div><b id="activeTitle">Template 1 – Breaking News</b><div class="status" id="previewStatus">Live composition preview</div></div><div class="toolbar"><button id="fitBtn">FIT</button><button id="resetBtn">RESET TEXT</button></div></div>
+   <div class="previewarea"><div class="canvas-wrap"><canvas id="stage" width="1080" height="1920"></canvas></div></div>
+   <div class="bottomnote">Preview proportions are locked. Export uses the selected template's full resolution. MP4 recording happens in this browser.</div>
+  </section>
+ </main>
+ <aside class="panel rightpanel">
+  <div class="panelhead">⚙️ CONTENT & SETTINGS</div>
+  <div class="panelbody">
+   <div class="section">
+    <h3>01 • Channel branding</h3>
+    <label>Channel / Studio Name</label><input id="channel" type="text" value="MD KAIF NEWS STUDIO">
+    <label>Anchor Name</label><input id="anchorName" type="text" value="ANCHOR NAME">
+    <label>Logo (optional image)</label><input id="logoFile" type="file" accept="image/*">
+    <label>Time Display</label><input id="timeText" type="text" value="12:30 PM">
+   </div>
+   <div class="section">
+    <h3>02 • Video & images</h3>
+    <label>Anchor Video (fixed position)</label><input id="anchorFile" type="file" accept="video/*,image/*">
+    <label>Main News Video / Image (एक या कई फाइलें)</label><input id="mainFile" type="file" accept="video/*,image/*" multiple>
+    <label>हर फोटो / वीडियो कितने सेकंड दिखे?</label><input id="slideSeconds" type="number" min="1" max="60" value="6">
+    <div class="hint">सभी चुनी गई फाइलें आपके मौजूदा Main News बॉक्स की फिक्स जगह और फिक्स साइज में एक-एक करके चलेंगी। फोटो पर वही smooth Zoom In / Zoom Out animation रहेगा। हर स्लाइड का समय आप बदल सकते हैं।</div>
+<label>Secondary Image / Video (if used)</label><input id="secondaryFile" type="file" accept="video/*,image/*">
+    <div class="hint">Video को बॉक्स में Auto-Fit किया जाएगा। बेहतर परिणाम के लिए landscape या portrait source इस्तेमाल करें।</div>
+   </div>
+   <div class="section">
+    <h3>03 • Headlines & ticker</h3>
+    <label>Main Headline</label><textarea id="headline">भारत की बड़ी सफलता</textarea>
+    <label>Sub Headline</label><input id="subheadline" type="text" value="देशभर में खुशी की लहर">
+    <label>Breaking / Category Label</label><input id="category" type="text" value="BREAKING NEWS">
+    <label>Bottom Scrolling Ticker</label><input id="ticker" type="text" value="नई योजनाओं की घोषणा... देश और दुनिया की ताजा खबरें...">
+    <label>Template 2 • Top 5 Headlines (एक लाइन में एक खबर)</label><textarea id="top5">देश में नई नीति लागू
+मौसम में बड़ा बदलाव
+शेयर बाजार में तेजी
+खेल जगत से बड़ी खबर
+अंतरिक्ष मिशन सफल</textarea>
+    <label>Template 4 • Sports Score / Match Update</label><input id="scoreText" type="text" value="IND 185/3  •  18.2 OVERS">
+    <label>Template 4 • Teams / Match</label><input id="matchText" type="text" value="INDIA vs AUSTRALIA">
+    <label>Template 5 • Ground Report Location</label><input id="locationText" type="text" value="NEW DELHI • LIVE GROUND REPORT">
+   </div>
+   <div class="section">
+    <h3>04 • Appearance</h3>
+    <div class="grid2"><div><label>Primary Red</label><input id="redColor" type="color" value="#d90e20"></div><div><label>Accent Yellow</label><input id="yellowColor" type="color" value="#ffd21c"></div></div>
+    <label class="checkrow"><input id="showLive" type="checkbox" checked> LIVE Badge दिखाएँ</label>
+    <label class="checkrow"><input id="showTicker" type="checkbox" checked> Bottom Ticker दिखाएँ</label>
+   </div>
+   <div class="section">
+    <h3>05 • Export</h3>
+    <div class="grid2"><div><label>Duration (seconds)</label><input id="duration" type="text" value="15"></div><div><label>Frame Rate</label><select id="fps"><option>30</option><option>25</option><option>24</option></select></div></div>
+    <div class="hint">Export के दौरान इस टैब को खुला रखें। लंबे वीडियो में ब्राउज़र/डिवाइस की क्षमता के अनुसार समय लगेगा।</div>
+   </div>
+  </div>
+ </aside>
+</div>
+<video id="anchorVideo" muted playsinline loop style="display:none"></video><video id="mainVideo" muted playsinline loop style="display:none"></video><video id="secondaryVideo" muted playsinline loop style="display:none"></video>
 <script>
-const $=id=>document.getElementById(id);let visual=[],voice=[],music=[],caps=[],selected=null,ratio='landscape',logoFile=null,anchorFile=null,lastBlob=null,recog=null,urls=[];
-const names=['Breaking News','Prime Bulletin','Reporter Live','Election Special','Photo Story','Weather Desk','Business News','Sports Central','Crime Report','Health Bulletin','Tech Update','World News','Exclusive','The Interview','News Feature'],colors=['#e52b3d','#167fbd','#159b91','#d27b24','#536d91','#148ba8','#168b78','#b33d36','#a92335','#168c81','#3569bb','#4763a6','#b77a23','#6650a5','#397c70'];
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2800)}function url(f){let u=URL.createObjectURL(f);urls.push(u);return u}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-names.forEach((n,i)=>{let b=document.createElement('button');b.className='tpl'+(!i?' active':'');b.innerHTML=`<i style="background:linear-gradient(120deg,#102844,${colors[i]})">${n.toUpperCase()}</i><b>${n}</b>`;b.onclick=()=>{document.querySelectorAll('.tpl').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('tag').value=n.toUpperCase();$('strap').value=n.toUpperCase();$('strapColor').value=colors[i];sync()};$('tpls').append(b)});
-function sync(){$('pvTag').textContent=$('tag').value;$('pvHeadline').textContent=$('headline').value;$('pvSub').textContent=$('summary').value;$('pvStrap').textContent=$('strap').value;$('pvTicker').textContent=($('tickerText').value+' · ').repeat(4);$('pvHeadline').style.color=$('headColor').value;$('pvStrap').style.background=$('strapColor').value;$('pvTag').style.background=$('strapColor').value}
-['tag','headline','summary','strap','tickerText','headColor','strapColor'].forEach(x=>$(x).addEventListener('input',sync));
-document.querySelectorAll('[data-ratio]').forEach(b=>b.onclick=()=>{ratio=b.dataset.ratio;$('stage').classList.toggle('portrait',ratio==='portrait')});
-function add(list,files,type){[...files].forEach(f=>list.push({id:crypto.randomUUID(),file:f,url:url(f),name:f.name,mime:f.type,duration:type==='visual'&&f.type.startsWith('image/')?5:10,transition:'cut',volume:100}));lanes();hints();toast('Added to timeline')}
-$('visualFiles').onchange=e=>add(visual,e.target.files,'visual');$('voiceFiles').onchange=e=>add(voice,e.target.files,'voice');$('musicFiles').onchange=e=>add(music,e.target.files,'music');$('addVisual').onclick=()=>$('visualFiles').click();$('addVoice').onclick=()=>$('voiceFiles').click();$('addMusic').onclick=()=>$('musicFiles').click();
-$('anchorFile').onchange=e=>{anchorFile=e.target.files[0];if(anchorFile){$('pvAnchor').src=url(anchorFile);$('pvAnchor').style.display='block';$('anchorHint').textContent=anchorFile.name}};
-$('logo').onchange=e=>{logoFile=e.target.files[0];if(logoFile){$('pvLogo').src=url(logoFile);$('pvLogo').style.display='block';$('logoHint').textContent=logoFile.name}};
-$('font').onchange=e=>{let f=e.target.files[0];if(!f)return;let face=new FontFace('MKCustom',`url(${url(f)})`);face.load().then(x=>{document.fonts.add(x);$('pvHeadline').style.fontFamily='MKCustom';$('fontHint').textContent=f.name}).catch(()=>toast('Font load failed'))};
-function lanes(){drawLane('visualLane',visual,'visual');drawLane('voiceLane',voice,'voice');drawLane('musicLane',music,'music');$('timelineInfo').textContent=`${visual.length} visual clips · ${visual.reduce((s,x)=>s+x.duration,0)} seconds · ${voice.length} voice tracks · ${music.length} music tracks`;if(selected)edit(selected.type,selected.id)}
-function drawLane(id,arr,type){let el=$(id);el.innerHTML='';if(!arr.length){el.textContent='No clips added';return}arr.forEach((x,i)=>{let d=document.createElement('div');d.className='clip '+(type==='voice'?'voice':type==='music'?'music':x.mime.startsWith('image/')?'photo':'')+(selected?.id===x.id?' sel':'');d.draggable=true;d.dataset.id=x.id;d.innerHTML=`${i+1}. ${esc(x.name)}<small>${x.duration}s · ${x.transition}</small>`;d.onclick=()=>edit(type,x.id);d.ondragstart=e=>{e.dataTransfer.setData('text/plain',JSON.stringify({type,id:x.id}));d.style.opacity='.4'};d.ondragend=()=>d.style.opacity='1';el.append(d)});el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();try{let d=JSON.parse(e.dataTransfer.getData('text/plain'));if(d.type!==type)return;let a=arr.findIndex(x=>x.id===d.id),target=e.target.closest('.clip'),b=target?arr.findIndex(x=>x.id===target.dataset.id):arr.length-1;if(a<0||b<0||a===b)return;let [v]=arr.splice(a,1);arr.splice(b,0,v);lanes()}catch(_){}}}
-function edit(type,id){selected={type,id};let arr=type==='visual'?visual:type==='voice'?voice:music,x=arr.find(z=>z.id===id);$('editor').style.display='block';$('editName').textContent=x.name;$('duration').value=x.duration;$('transition').value=x.transition;$('clipVolume').value=x.volume;document.querySelectorAll('.clip').forEach(c=>c.classList.toggle('sel',c.dataset.id===id));if(type==='visual')preview(x)}
-function preview(x){$('previewStatus').textContent=x.name;if(x.mime.startsWith('video/')){$('pvImage').style.display='none';$('pvVideo').src=x.url;$('pvVideo').style.display='block';$('pvVideo').play().catch(()=>{})}else{$('pvVideo').pause();$('pvVideo').style.display='none';$('pvImage').src=x.url;$('pvImage').style.display='block'}}
-function hints(){$('visualHint').textContent=visual.length+' clips';$('voiceHint').textContent=voice.length+' tracks';$('musicHint').textContent=music.length+' tracks'}
-$('apply').onclick=()=>{if(!selected)return;let arr=selected.type==='visual'?visual:selected.type==='voice'?voice:music,x=arr.find(z=>z.id===selected.id);x.duration=Math.max(1,Math.min(180,+$('duration').value||5));x.transition=$('transition').value;x.volume=Math.max(0,Math.min(100,+$('clipVolume').value||0));lanes();toast('Clip updated')};
-$('remove').onclick=()=>{if(!selected)return;let arr=selected.type==='visual'?visual:selected.type==='voice'?voice:music;arr.splice(arr.findIndex(x=>x.id===selected.id),1);selected=null;$('editor').style.display='none';lanes();hints()};
-$('clear').onclick=()=>{if(confirm('Clear all timeline clips?')){visual=[];voice=[];music=[];selected=null;$('editor').style.display='none';lanes();hints()}};
-$('play').onclick=()=>{if(selected?.type==='visual'){let x=visual.find(z=>z.id===selected.id);if(x?.mime.startsWith('video/'))$('pvVideo').play().catch(()=>{})}};$('pause').onclick=()=>{$('pvVideo').pause();$('pvAnchor').pause()};
-function time(s){let p=s.replace(',','.').split(':');return p.length===3?+p[0]*3600+ +p[1]*60+ +p[2]:+s||0}
-function showCaps(){let el=$('captions');el.innerHTML='';caps.forEach((c,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span>${c.start}s–${c.end}s · ${esc(c.text)}</span><button>×</button>`;d.querySelector('button').onclick=()=>{caps.splice(i,1);showCaps()};el.append(d)})}
-$('addCaption').onclick=()=>{let t=$('captionText').value.trim(),s=+$('captionStart').value||0;if(!t)return;caps.push({text:t,start:s,end:s+4});showCaps();$('captionText').value=''};
-$('srt').onchange=async e=>{let f=e.target.files[0];if(!f)return;let blocks=(await f.text()).replace(/\r/g,'').split(/\n\s*\n/);blocks.forEach(b=>{let l=b.split('\n'),i=l.findIndex(x=>x.includes('-->'));if(i<0)return;let [a,z]=l[i].split('-->').map(v=>v.trim().split(/\s+/)[0]),t=l.slice(i+1).join(' ').replace(/<[^>]*>/g,'').trim();if(t)caps.push({text:t,start:time(a),end:time(z)})});showCaps();toast('Subtitle file imported')};
-$('autoCaption').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Speech recognition unsupported in this browser');return}recog=new SR();recog.lang='hi-IN';recog.continuous=true;recog.interimResults=false;let st=performance.now();recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){let t=e.results[i][0].transcript.trim(),s=(performance.now()-st)/1000;caps.push({text:t,start:s,end:s+4});showCaps()}};recog.onerror=e=>toast('Microphone: '+e.error);recog.start();toast('Microphone listening — allow access')};$('stopCaption').onclick=()=>{recog?.stop();recog=null};
-function drawCover(ctx,src,W,H,alpha=1){let sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(!sw||!sh)return;let s=Math.max(W/sw,H/sh),w=sw*s,h=sh*s;ctx.globalAlpha=alpha;ctx.drawImage(src,(W-w)/2,(H-h)/2,w,h);ctx.globalAlpha=1}
-function overlay(ctx,W,H,t){let vert=H>W;ctx.fillStyle='rgba(1,8,18,.25)';ctx.fillRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.88)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle=$('strapColor').value;ctx.fillRect(W*.04,H*.05,W*.3,H*.055);ctx.fillStyle='white';ctx.font=`bold ${W*.021}px Arial`;ctx.fillText($('tag').value.toUpperCase().slice(0,35),W*.05,H*.088);if(logoFile)try{ctx.drawImage($('pvLogo'),W*.04,H*.13,W*.17,H*.1)}catch(_){}let fs=vert?W*.072:W*.045,x=W*.045,y=vert?H*.65:H*.69,max=vert?W*.9:W*.58;ctx.fillStyle=$('headColor').value;ctx.font=`bold ${fs}px ${document.fonts.check('16px MKCustom')?'MKCustom':'Arial'}`;ctx.shadowColor='#000';ctx.shadowBlur=10;let lines=[],line='';$('headline').value.toUpperCase().split(/\s+/).forEach(w=>{let n=line?line+' '+w:w;if(ctx.measureText(n).width>max&&line){lines.push(line);line=w}else line=n});if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,x,y+i*fs*1.05));ctx.shadowBlur=0;ctx.font=`bold ${W*.02}px Arial`;ctx.fillStyle='white';ctx.fillText($('summary').value.slice(0,vert?55:90),x,y+Math.min(3,lines.length)*fs*1.1);let sy=H*(vert?.83:.82),sh=H*.065;ctx.fillStyle=$('strapColor').value;ctx.fillRect(0,sy,W,sh);ctx.fillStyle='white';ctx.font=`bold ${W*.022}px Arial`;ctx.fillText($('strap').value.toUpperCase().slice(0,60),W*.04,sy+sh*.7);let ty=H-sh;ctx.fillStyle='#07111f';ctx.fillRect(0,ty,W,sh);ctx.fillStyle='#087fbd';ctx.fillRect(0,ty,W*.17,sh);ctx.fillStyle='white';ctx.font=`bold ${W*.017}px Arial`;ctx.fillText('TOP NEWS',W*.03,ty+sh*.67);ctx.save();ctx.beginPath();ctx.rect(W*.19,ty,W*.8,sh);ctx.clip();let txt=($('tickerText').value+' · ').repeat(5);ctx.fillText(txt,W*.2-(t*60%Math.max(1,ctx.measureText(txt).width)),ty+sh*.67);ctx.restore();let c=caps.find(v=>t>=v.start&&t<v.end);if(c){ctx.fillStyle='#000b';ctx.fillRect(W*.06,H*.73,W*.88,H*.075);ctx.fillStyle='white';ctx.textAlign='center';ctx.font=`bold ${W*.025}px Arial`;ctx.fillText(c.text.slice(0,100),W*.5,H*.78);ctx.textAlign='left'}}
-async function waitMeta(v){if(v.readyState>=1)return;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j})}
-async function playVisualClip(ctx,x,index,globalStart,duration,canvas){let isImg=x.mime.startsWith('image/'),source;if(isImg){source=new Image();source.src=x.url;await source.decode().catch(()=>{})}else{source=document.createElement('video');source.src=x.url;source.muted=true;source.playsInline=true;source.currentTime=0;await waitMeta(source).catch(()=>{});source.play().catch(()=>{})}let begin=performance.now();return new Promise(resolve=>{function frame(now){let t=(now-begin)/1000,p=Math.min(1,t/duration);ctx.clearRect(0,0,canvas.width,canvas.height);let alpha=1;if(index>0&&x.transition==='fade'&&p<.2)alpha=p/.2;try{drawCover(ctx,source,canvas.width,canvas.height,alpha)}catch(_){}if(index>0&&x.transition==='wipe'&&p<.2){ctx.save();ctx.beginPath();ctx.rect(0,0,canvas.width,canvas.height*p/.2);ctx.clip();try{drawCover(ctx,source,canvas.width,canvas.height)}catch(_){}ctx.restore()}overlay(ctx,canvas.width,canvas.height,globalStart+t);if(t<duration)requestAnimationFrame(frame);else{if(!isImg)source.pause();resolve()}}requestAnimationFrame(frame)})}
-function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),12000)}
-let busy=false;async function render(){if(busy)return;if(!visual.length){toast('Please add at least one visual clip');return}if(!window.MediaRecorder){toast('Use latest Chrome or Edge');return}busy=true;$('render').disabled=true;$('renderTop').disabled=true;let w=+$('resolution').value,h=ratio==='landscape'?Math.round(w*9/16):Math.round(w*16/9),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;let ctx=canvas.getContext('2d'),stream=canvas.captureStream(30),ac=null,nodes=[];try{ac=new AudioContext();let dest=ac.createMediaStreamDestination();function audioTrack(x,vol,loop){let a=new Audio(x.url);a.loop=loop;let src=ac.createMediaElementSource(a),g=ac.createGain();g.gain.value=x.volume/100*vol;src.connect(g);g.connect(dest);g.connect(ac.destination);nodes.push(a)}voice.forEach(x=>audioTrack(x,+$('voiceVol').value/100,false));music.forEach(x=>audioTrack(x,+$('musicVol').value/100,true));dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));await ac.resume()}catch(e){console.warn(e)}
-let mime=MediaRecorder.isTypeSupported('video/mp4;codecs=avc1,mp4a.40.2')?'video/mp4':'video/webm;codecs=vp9,opus',rec,chunks=[];try{rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported(mime)?mime:'video/webm',videoBitsPerSecond:w>=1920?6000000:3500000});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.start(200);nodes.forEach(a=>a.play().catch(()=>{}));let max=+$('maxDuration').value||30,total=visual.reduce((s,x)=>s+x.duration,0),done=0;for(let i=0;i<visual.length&&done<max;i++){let x=visual[i],dur=Math.min(x.duration,max-done);await playVisualClip(ctx,x,i,done,dur,canvas);done+=dur;$('progress').style.width=Math.min(99,done/Math.min(max,total)*100)+'%';$('renderStatus').textContent=`Rendering clip ${i+1}/${visual.length} · ${done.toFixed(1)} sec`}await new Promise(r=>setTimeout(r,250));rec.stop();await new Promise(r=>rec.onstop=r);lastBlob=new Blob(chunks,{type:rec.mimeType});let mp=rec.mimeType.includes('mp4');download(lastBlob,'MD-KAIF-NEWS-'+Date.now()+'.'+(mp?'mp4':'webm'));$('mp4').disabled=mp;$('renderStatus').textContent=`Done · ${(lastBlob.size/1048576).toFixed(1)} MB · ${mp?'MP4':'WebM'}`;$('progress').style.width='100%';toast('Video export complete')}catch(e){$('renderStatus').textContent='Render error: '+e.message;toast('Render failed — try shorter clips / 720p')}finally{nodes.forEach(a=>a.pause());ac?.close().catch(()=>{});busy=false;$('render').disabled=false;$('renderTop').disabled=false}}
-$('render').onclick=render;$('renderTop').onclick=render;
-let ff=null,ffReady=false;$('mp4').onclick=async()=>{if(!lastBlob)return;try{$('mp4').disabled=true;$('renderStatus').textContent='Loading MP4 converter…';if(!ffReady){let {FFmpeg}=await import('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js'),{toBlobURL}=await import('https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js');ff=new FFmpeg();let b='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';await ff.load({coreURL:await toBlobURL(b+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(b+'/ffmpeg-core.wasm','application/wasm')});ffReady=true}await ff.writeFile('input.webm',new Uint8Array(await lastBlob.arrayBuffer()));await ff.exec(['-i','input.webm','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-c:a','aac','output.mp4']);let d=await ff.readFile('output.mp4');download(new Blob([d.buffer],{type:'video/mp4'}),'MD-KAIF-NEWS-'+Date.now()+'.mp4');$('renderStatus').textContent='MP4 conversion complete'}catch(e){$('renderStatus').textContent='MP4 conversion failed: '+e.message}finally{$('mp4').disabled=false}};
-async function toData(f){return new Promise((r,j)=>{let x=new FileReader();x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(f)})}
-async function save(){try{$('save').disabled=true;$('renderStatus').textContent='Embedding project media…';let media=[];for(let [type,arr] of [['visual',visual],['voice',voice],['music',music]])for(let x of arr)media.push({type,name:x.name,mime:x.mime,duration:x.duration,transition:x.transition,volume:x.volume,data:await toData(x.file)});let d={app:'MD KAIF NEWS STUDIO',version:3,settings:Object.fromEntries(['tag','headline','summary','strap','tickerText','headColor','strapColor','resolution','maxDuration'].map(k=>[k,$(k).value])),ratio,caps,media,logo:logoFile?{name:logoFile.name,mime:logoFile.type,data:await toData(logoFile)}:null,anchor:anchorFile?{name:anchorFile.name,mime:anchorFile.type,data:await toData(anchorFile)}:null};download(new Blob([JSON.stringify(d)],{type:'application/json'}),'MD-KAIF-NEWS-PROJECT-V3.json');$('renderStatus').textContent='Project saved with media';toast('Project saved')}catch(e){toast('Save error: '+e.message)}finally{$('save').disabled=false}}
-$('save').onclick=save;function fileFrom(d){let a=d.data.split(','),bin=atob(a[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new File([u],d.name,{type:d.mime})}
-$('open').onclick=()=>{let inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=async()=>{try{let d=JSON.parse(await inp.files[0].text());if(d.app!=='MD KAIF NEWS STUDIO'||d.version!==3)throw Error('Not a V3 project');Object.entries(d.settings).forEach(([k,v])=>{if($(k))$(k).value=v});ratio=d.ratio||'landscape';$('stage').classList.toggle('portrait',ratio==='portrait');visual=[];voice=[];music=[];for(let m of d.media){let f=fileFrom(m),x={...m,file:f,url:url(f),id:crypto.randomUUID()};(m.type==='visual'?visual:m.type==='voice'?voice:music).push(x)}caps=d.caps||[];if(d.logo){logoFile=fileFrom(d.logo);$('pvLogo').src=url(logoFile);$('pvLogo').style.display='block'}if(d.anchor){anchorFile=fileFrom(d.anchor);$('pvAnchor').src=url(anchorFile);$('pvAnchor').style.display='block'}sync();lanes();hints();showCaps();toast('Project restored with media')}catch(e){toast('Open failed: '+e.message)}};inp.click()};
-$('new').onclick=()=>{if(confirm('Start a new project? Unsaved work will be lost.'))location.reload()};sync();lanes();hints();showCaps();
-</script></body></html>
+const templates=[
+ {name:"Breaking News",ratio:"9:16",w:1080,h:1920},
+ {name:"Top 5 Headlines",ratio:"9:16",w:1080,h:1920},
+ {name:"Weather / Alert",ratio:"9:16",w:1080,h:1920},
+ {name:"Sports News",ratio:"9:16",w:1080,h:1920},
+ {name:"Ground Report",ratio:"9:16",w:1080,h:1920},
+ {name:"International News",ratio:"16:9",w:1920,h:1080},
+ {name:"Election News",ratio:"16:9",w:1920,h:1080},
+ {name:"Weather News",ratio:"16:9",w:1920,h:1080}
+];
+let active=0, assets={anchor:null,main:null,secondary:null,logo:null}, newsItems=[], tickerOffset=0, exporting=false, animTime=0, exportStart=0, previewStart=performance.now();
+const prefersReducedMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id), canvas=$("stage"),ctx=canvas.getContext("2d");
+const fields=["channel","anchorName","timeText","headline","subheadline","category","ticker","top5","scoreText","matchText","locationText","redColor","yellowColor","showLive","showTicker"];
+function val(id){return $(id).type==="checkbox"?$(id).checked:$(id).value}
+function drawText(text,x,y,size,color="#fff",weight=800,align="left",maxWidth){ctx.save();ctx.font=`${weight} ${size}px Arial, sans-serif`;ctx.textAlign=align;ctx.textBaseline="middle";ctx.shadowColor="#000";ctx.shadowBlur=size*.16;ctx.fillStyle=color;if(maxWidth)ctx.fillText(text,x,y,maxWidth);else ctx.fillText(text,x,y);ctx.restore()}
+function rect(x,y,w,h,fill,stroke="#fff",lw=5){ctx.save();ctx.shadowColor="#000b";ctx.shadowBlur=Math.max(5,lw*1.8);ctx.shadowOffsetY=Math.max(2,lw*.7);ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);ctx.shadowBlur=0;ctx.shadowOffsetY=0;if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.strokeRect(x,y,w,h)}/* metallic 3D bevel */ctx.globalAlpha=.34;ctx.lineWidth=Math.max(2,lw*.55);ctx.strokeStyle="#ffffff";ctx.beginPath();ctx.moveTo(x+lw/2,y+h-lw/2);ctx.lineTo(x+lw/2,y+lw/2);ctx.lineTo(x+w-lw/2,y+lw/2);ctx.stroke();ctx.globalAlpha=.25;ctx.strokeStyle="#020713";ctx.beginPath();ctx.moveTo(x+w-lw/2,y+lw/2);ctx.lineTo(x+w-lw/2,y+h-lw/2);ctx.lineTo(x+lw/2,y+h-lw/2);ctx.stroke();ctx.restore()}
+function shineBar(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();let sx=((animTime*2.2)%(w*2.4))-w*.7;let g=ctx.createLinearGradient(sx,0,sx+w*.28,0);g.addColorStop(0,"#ffffff00");g.addColorStop(.5,"#ffffff66");g.addColorStop(1,"#ffffff00");ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.restore()}
+function gradient(x,y,w,h,a,b){let g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function panel(x,y,w,h,label){rect(x,y,w,h,gradient(x,y,w,h,"#071c45","#020817"),"#d8eaff",7);drawText(label,x+18,y+24,Math.max(18,w*.035),"#fff",900)}
+function mediaSource(media){
+ if(media && media.readyState>=2 && media.videoWidth) return {source:media,w:media.videoWidth,h:media.videoHeight};
+ if(media && media.complete && media.naturalWidth) return {source:media,w:media.naturalWidth,h:media.naturalHeight};
+ return null;
+}
+function drawMedia(media,x,y,w,h,placeholder,zoom=1){
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+ const found=mediaSource(media);
+ if(found){
+   const {source,w:sw,h:sh}=found;
+   const bgScale=Math.max(w/sw,h/sh)*1.18,bw=sw*bgScale,bh=sh*bgScale;
+   ctx.save();ctx.filter="blur(24px) brightness(.58)";ctx.drawImage(source,x+(w-bw)/2,y+(h-bh)/2,bw,bh);ctx.restore();
+   ctx.fillStyle="rgba(2,8,20,.22)";ctx.fillRect(x,y,w,h);
+   const fgScale=Math.min(w/sw,h/sh)*zoom,fw=sw*fgScale,fh=sh*fgScale;
+   ctx.drawImage(source,x+(w-fw)/2,y+(h-fh)/2,fw,fh);
+ }else{
+   ctx.fillStyle=gradient(x,y,w,h,"#0a66c9","#06122c");ctx.fillRect(x,y,w,h);
+   for(let i=0;i<8;i++){ctx.strokeStyle="#45aaff33";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w*.5,y+h*.5,30+i*35,0,Math.PI*2);ctx.stroke()}
+   drawText(placeholder,x+w/2,y+h/2,Math.max(22,w*.045),"#cdeaff",800,"center",w*.88);
+ }
+ ctx.restore();
+ ctx.save();ctx.shadowColor="#42baff";ctx.shadowBlur=15;ctx.strokeStyle="#d6eaff";ctx.lineWidth=7;ctx.strokeRect(x,y,w,h);ctx.shadowBlur=0;
+ let c=Math.min(34,Math.min(w,h)*.09);ctx.strokeStyle="#ffd21c";ctx.lineWidth=9;
+ [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([cx,cy,dx,dy])=>{ctx.beginPath();ctx.moveTo(cx+dx*c,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+dy*c);ctx.stroke()});
+ ctx.restore();
+}
+function branding(w,compact=false){let h=compact?100:145;rect(0,0,w,h,gradient(0,0,w,h,"#020817","#092b66"),"#f4f8ff",5);shineBar(0,h-9,w,6);if(assets.logo){ctx.drawImage(assets.logo,20,15,h-30,h-30)}else{ctx.save();ctx.beginPath();ctx.arc(h*.52,h*.5,h*.34,0,Math.PI*2);ctx.fillStyle="#0878db";ctx.fill();ctx.strokeStyle="#a8eaff";ctx.lineWidth=6;ctx.stroke();drawText("🌐",h*.52,h*.51,h*.42,"#fff",900,"center");ctx.restore()}drawText(val("channel"),h+12,h*.42,compact?40:54,"#fff",900);if(val("showLive")){rect(w-180,12,160,h-24,val("redColor"),"#fff",4);ctx.save();ctx.shadowColor="#ff2438";ctx.shadowBlur=10+Math.sin(animTime/180)*12;drawText("● LIVE",w-100,h/2,compact?34:45,"#fff",900,"center");ctx.restore()}}
+function tickerBar(w,y,h){if(!val("showTicker"))return;rect(0,y,w,h,gradient(0,y,w,h,"#fff","#dbe7f8"),"#fff",4);shineBar(0,y,w,h);rect(0,y,Math.min(220,w*.19),h,val("redColor"),"#fff",3);drawText(val("category"),Math.min(110,w*.095),y+h/2,Math.min(34,h*.29),"#fff",900,"center",Math.min(195,w*.17));ctx.save();let clipX=Math.min(225,w*.2),clipW=w-clipX-120;ctx.beginPath();ctx.rect(clipX,y,clipW,h);ctx.clip();ctx.font=`900 ${Math.min(34,h*.32)}px Arial`;let tw=ctx.measureText(val("ticker")).width;let cycle=tw+90;let offset=-(animTime*.12%Math.max(1,cycle));ctx.fillStyle="#10192b";ctx.textBaseline="middle";for(let k=0;k<2;k++)ctx.fillText(val("ticker"),clipX+offset+k*cycle,y+h/2);ctx.restore();rect(w-120,y,120,h,val("redColor"),"#fff",3);drawText(val("timeText"),w-60,y+h/2,Math.min(27,h*.25),"#fff",900,"center")}
+function lowerHeadline(w,y,h){rect(0,y,w,h,gradient(0,y,w,h,val("redColor"),"#6e0711"),"#fff",5);shineBar(0,y,w,h);ctx.save();ctx.shadowColor="#ffb52b";ctx.shadowBlur=8+Math.sin(animTime/210)*7;drawText(val("headline"),w/2,y+h*.42,Math.min(62,h*.38),"#fff",900,"center",w*.92);ctx.restore();if(val("subheadline"))drawText(val("subheadline"),w/2,y+h*.78,Math.min(39,h*.23),val("yellowColor"),900,"center",w*.9)}
+function anchorBox(x,y,w,h){drawMedia(assets.anchor,x,y,w,h,"ANCHOR VIDEO");}
+let currentSlideIndex=-1;
+function slideElapsed(){return Math.max(0,(animTime-(exporting?exportStart:previewStart))/1000)}
+function drawNewsSlideshow(x,y,w,h,newsElapsed){
+ if(!newsItems.length){drawMedia(assets.main,x,y,w,h,"MAIN NEWS VIDEO / IMAGE");return}
+ const sec=Math.max(1,Math.min(60,Number($("slideSeconds").value)||6));
+ const t=Math.max(0,newsElapsed),index=Math.floor(t/sec)%newsItems.length,local=t%sec,item=newsItems[index];
+ if(index!==currentSlideIndex){
+   if(currentSlideIndex>=0){const prev=newsItems[currentSlideIndex];if(prev&&prev.type==="video"){try{prev.media.pause()}catch(e){}}}
+   currentSlideIndex=index;
+   if(item.type==="video"){try{item.media.pause();item.media.currentTime=0;item.media.play().catch(()=>{})}catch(e){}}
+ }else if(item.type==="video"&&item.media.paused&&item.media.readyState>=2){item.media.play().catch(()=>{})}
+ if(!item.loaded){drawMedia(null,x,y,w,h,"LOADING MEDIA...");return}
+ const p=local/sec,zoom=(index%2===0)?(1.015+0.105*p):(1.12-0.105*p);
+ drawMedia(item.media,x,y,w,h,item.type==="video"?"NEWS VIDEO":"NEWS PHOTO",zoom);
+ ctx.save();ctx.globalAlpha=.78;ctx.fillStyle="#050b18";ctx.fillRect(x+w*.78,y+h*.035,w*.18,h*.045);
+ drawText(`${index+1} / ${newsItems.length}`,x+w*.87,y+h*.058,Math.max(18,w*.022),"#fff",900,"center");ctx.restore();
+}
+function drawVertical(){let w=canvas.width,h=canvas.height;ctx.fillStyle=gradient(0,0,w,h,"#061b46","#020611");ctx.fillRect(0,0,w,h);branding(w);
+ let m=active===0?{x:30,y:160,w:1020,h:660}:active===1?{x:30,y:160,w:1020,h:760}:active===2?{x:30,y:160,w:1020,h:650}:active===3?{x:30,y:160,w:1020,h:680}:{x:30,y:160,w:1020,h:880};
+ drawNewsSlideshow(m.x,m.y,m.w,m.h,slideElapsed());
+ if(active===0){rect(30,835,1020,130,gradient(30,835,1020,130,val("redColor"),"#65000a"),"#fff",6);ctx.save();ctx.shadowColor=val("yellowColor");ctx.shadowBlur=12+Math.sin(animTime/130)*15;drawText("»»  "+val("category")+"  ««",540,900,62,val("yellowColor"),900,"center");ctx.restore();shineBar(30,835,1020,130);anchorBox(65,995,950,470);rect(30,1485,1020,230,gradient(0,1485,1020,230,"#b90d19","#50030a"),"#fff",5);drawText(val("headline"),540,1560,64,"#fff",900,"center",950);drawText(val("subheadline"),540,1640,47,val("yellowColor"),900,"center",950);tickerBar(w,1740,180)}
+ if(active===1){anchorBox(80,950,920,480);rect(30,1435,1020,90,val("redColor"),"#fff",5);drawText(val("anchorName"),540,1480,46,"#fff",900,"center");rect(30,1540,1020,290,"#f4f6fa","#fff",5);let lines=val("top5").split("\\n").slice(0,5);lines.forEach((t,i)=>{ctx.fillStyle=val("redColor");ctx.beginPath();ctx.arc(95,1590+i*52,25,0,Math.PI*2);ctx.fill();drawText(String(i+1),95,1590+i*52,30,"#fff",900,"center");drawText(t,145,1590+i*52,36,"#111827",900,"left",850)});tickerBar(w,1835,85)}
+ if(active===2){anchorBox(35,845,480,510);rect(535,845,515,510,val("redColor"),"#fff",6);drawText("मौसम",792,960,75,"#fff",900,"center");drawText("का बड़ा",792,1050,75,"#fff",900,"center");drawText("अलर्ट",792,1140,75,val("yellowColor"),900,"center");rect(30,1380,1020,120,val("yellowColor"),"#fff",5);ctx.save();ctx.shadowColor="#fff";ctx.shadowBlur=8+Math.sin(animTime/120)*12;drawText("«  BREAKING NEWS  »",540,1440,58,"#101010",900,"center");ctx.restore();shineBar(30,1380,1020,120);lowerHeadline(w,1510,205);tickerBar(w,1740,180)}
+ if(active===3){anchorBox(35,895,445,500);rect(500,895,550,500,gradient(500,895,550,500,"#061e50","#030a1b"),"#fff",6);rect(500,895,550,100,val("redColor"),"#fff",4);drawText("SPORTS UPDATE",775,945,45,val("yellowColor"),900,"center");drawText(val("matchText"),775,1060,40,"#fff",900,"center",500);rect(535,1120,480,155,gradient(535,1120,480,155,"#075bc1","#031b49"),"#a8d9ff",4);drawText(val("scoreText"),775,1195,43,"#fff",900,"center",450);drawText("LIVE SCORE • MATCH CENTER",775,1335,26,"#9fd7ff",900,"center");rect(30,1440,1020,260,gradient(0,1440,1020,260,"#b90d19","#50030a"),"#fff",5);drawText(val("headline"),540,1515,61,"#fff",900,"center",950);drawText(val("subheadline"),540,1600,43,val("yellowColor"),900,"center",950);shineBar(30,1440,1020,260);tickerBar(w,1740,180)}
+ if(active===4){anchorBox(35,1080,430,500);rect(485,1080,560,500,gradient(485,1080,560,500,"#061e50","#030a1b"),"#fff",6);rect(485,1080,560,135,val("redColor"),"#fff",5);ctx.save();ctx.shadowColor="#ffeb8b";ctx.shadowBlur=12+Math.sin(animTime/130)*14;drawText("EXCLUSIVE NEWS",765,1148,48,"#fff",900,"center");ctx.restore();shineBar(485,1080,560,135);drawText("● LIVE REPORT",765,1270,34,val("yellowColor"),900,"center");drawText(val("locationText"),765,1360,31,"#fff",900,"center",510);drawText(val("subheadline"),765,1450,34,"#c7dcff",800,"center",510);rect(30,1600,1020,115,gradient(0,1600,1020,115,"#b90d19","#50030a"),"#fff",5);drawText(val("headline"),540,1658,51,"#fff",900,"center",970);tickerBar(w,1740,180)}
+}
+function drawHorizontal(){let w=canvas.width,h=canvas.height;ctx.fillStyle=gradient(0,0,w,h,"#061b46","#020611");ctx.fillRect(0,0,w,h);branding(w,true);
+ let y=120,mainH=650,ax=35,ay=150,aw=600,ah=470,mx=665,my=150,mw=1220,mh=470;
+ if(active===5){drawMedia(assets.anchor,ax,ay,aw,ah,"ANCHOR VIDEO");drawNewsSlideshow(mx,my,mw,mh,slideElapsed());lowerHeadline(w,640,240)}
+ if(active===6){drawMedia(assets.anchor,ax,ay,aw,ah,"ANCHOR VIDEO");drawNewsSlideshow(mx,my,mw,mh,slideElapsed());lowerHeadline(w,640,240); }
+ if(active===7){drawMedia(assets.anchor,ax,ay,aw,ah,"ANCHOR VIDEO");if(newsItems.length||assets.main)drawNewsSlideshow(mx,my,mw,mh,slideElapsed());else{rect(mx,my,mw,mh,gradient(mx,my,mw,mh,"#0878d8","#062b76"),"#d8eaff",7);drawText("INDIA WEATHER",mx+mw/2,my+90,55,"#fff",900,"center");drawText("☀   ☁   🌧",mx+mw/2,my+mh/2,110,"#fff",900,"center");drawText("MAP / WEATHER GRAPHICS",mx+mw/2,my+mh-70,35,"#fff",900,"center") }lowerHeadline(w,640,240)}
+ tickerBar(w,895,185);
+}
+function render(){let t=templates[active];if(canvas.width!==t.w||canvas.height!==t.h){canvas.width=t.w;canvas.height=t.h}$("ratioPill").textContent=t.ratio+" • "+t.w+"×"+t.h;$("activeTitle").textContent="Template "+(active+1)+" – "+t.name;active<5?drawVertical():drawHorizontal()}
+function buildTemplates(){let list=$("templateList");list.innerHTML="";templates.forEach((t,i)=>{let b=document.createElement("button");b.className="template"+(i===active?" active":"");b.innerHTML=`<span class="thumb ${i>4?"wide":""}"></span><span><b>Template ${i+1}</b><small>${t.ratio} • ${t.name}</small></span>`;b.onclick=()=>{active=i;buildTemplates();render()};list.appendChild(b)})}
+function loadAsset(input,key,videoId){$(input).addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith("video/")){let v=$(videoId);v.src=url;v.onloadeddata=()=>{v.play().catch(()=>{});assets[key]=v;render()}}else{let img=new Image();img.onload=()=>{assets[key]=img;render()};img.src=url}})}
+loadAsset("anchorFile","anchor","anchorVideo");loadAsset("secondaryFile","secondary","secondaryVideo");
+$("mainFile").addEventListener("change",e=>{
+ newsItems=[];assets.main=null;currentSlideIndex=-1;previewStart=performance.now();
+ const files=Array.from(e.target.files||[]);
+ files.forEach((f,i)=>{
+   const url=URL.createObjectURL(f);
+   if(f.type.startsWith("video/")){
+     const v=document.createElement("video");v.src=url;v.muted=true;v.playsInline=true;v.preload="auto";v.loop=false;
+     const item={type:"video",media:v,url,name:f.name,loaded:false};
+     v.addEventListener("loadeddata",()=>{item.loaded=true;if(i===0)assets.main=v;render()},{once:true});
+     newsItems.push(item);
+   }else{
+     const img=new Image(),item={type:"image",media:img,url,name:f.name,loaded:false};
+     img.onload=()=>{item.loaded=true;if(i===0)assets.main=img;render()};
+     img.src=url;newsItems.push(item);
+   }
+ });
+ render();
+});
+$("logoFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{assets.logo=im;render()};im.src=URL.createObjectURL(f)});
+fields.forEach(id=>$(id).addEventListener("input",render));$("previewBtn").onclick=render;$("fitBtn").onclick=render;
+$("resetBtn").onclick=()=>{ $("headline").value="भारत की बड़ी सफलता";$("subheadline").value="देशभर में खुशी की लहर";$("category").value="BREAKING NEWS";$("ticker").value="नई योजनाओं की घोषणा... देश और दुनिया की ताजा खबरें...";render()};
+$("exportBtn").onclick=async()=>{if(exporting)return;exporting=true;let btn=$("exportBtn");btn.textContent="● EXPORTING...";$("previewStatus").textContent="Recording video — please keep this tab open";try{
+ if(!window.MediaRecorder||!canvas.captureStream)throw new Error("इस browser में video recording support उपलब्ध नहीं है। Chrome या Edge का नया version इस्तेमाल करें।");
+ let fps=Math.max(1,Math.min(60,Number($("fps").value)||30)),duration=Math.max(1,Math.min(180,Number($("duration").value)||15));
+ render();let stream=canvas.captureStream(fps);
+ let candidates=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+ let mime=candidates.find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime)throw new Error("इस browser में supported video codec नहीं मिला। Chrome या Edge अपडेट करें।");
+ let recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000}),chunks=[];
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ let stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=e=>reject(e.error||new Error("Recording failed"))});
+ let start=performance.now(),lastStatus=0;exportStart=start;
+ let anchorEl=$("anchorVideo"),audioTracks=[];try{if(assets.anchor===anchorEl&&anchorEl.captureStream){anchorEl.muted=false;audioTracks=anchorEl.captureStream().getAudioTracks()}}catch(e){}
+ audioTracks.forEach(t=>stream.addTrack(t));
+ recorder.start(500);
+ await new Promise((resolve,reject)=>{
+   function frame(now){if(recorder.state!=="recording"){resolve();return}
+     animTime=now;render();
+     let elapsed=(now-start)/1000;
+     if(now-lastStatus>500){$("previewStatus").textContent=`Recording… ${Math.min(duration,elapsed).toFixed(1)} / ${duration}s`;lastStatus=now}
+     if(elapsed>=duration){recorder.stop();resolve()}else requestAnimationFrame(frame)
+   }
+   requestAnimationFrame(frame);
+ });
+ await stopped;stream.getTracks().forEach(t=>t.stop());if(assets.anchor===$("anchorVideo"))$("anchorVideo").muted=true;
+ let isMp4=mime.includes("mp4"),ext=isMp4?"mp4":"webm";
+ let blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=`MD-KAIF-NEWS-TEMPLATE-${active+1}.${ext}`;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ $("previewStatus").textContent=isMp4?"MP4 exported successfully":"Video exported as WEBM. MP4 codec is not supported by this browser.";
+ }catch(err){alert("Export नहीं हो पाया: "+err.message);$("previewStatus").textContent="Export failed — "+err.message}
+ finally{exporting=false;btn.textContent="⬇ EXPORT VIDEO"}};
+buildTemplates();render();
+(function animatePreview(){if(!exporting&&!prefersReducedMotion){animTime=performance.now();render()}requestAnimationFrame(animatePreview)})();
+</script>
+</body>
+</html>
