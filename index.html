@@ -238,7 +238,18 @@ function lowerHeadline(w,y,h){rect(0,y,w,h,gradient(0,y,w,h,val("redColor"),"#6e
 let anchorSlides=[],anchorSlideIndex=-1,anchorSlideStart=0;
 function stopAnchorSlides(){anchorSlides.forEach(a=>{if(a.type==="video")a.media.pause()});anchorSlideIndex=-1;anchorSlideStart=0;}
 function anchorBox(x,y,w,h){
- if(!anchorSlides.length){drawMedia(assets.anchor,x,y,w,h,"ANCHOR VIDEO");return;}
+ if(!anchorSlides.length){
+  const a=assets.anchor;
+  if(a && a.tagName==="VIDEO" && !reportActive){
+   const d=Number(a.duration);
+   if(Number.isFinite(d)&&d>0){
+    const t=slideElapsed()%d;
+    if(Math.abs(a.currentTime-t)>0.75 && !a.seeking){try{a.currentTime=t}catch(e){}}
+   }
+   if(a.paused && !a.ended){const p=a.play();if(p&&p.catch)p.catch(()=>{});}
+  }
+  drawMedia(a,x,y,w,h,"ANCHOR VIDEO");return;
+ }
  const now=animTime;
  if(anchorSlideIndex<0){anchorSlideIndex=0;anchorSlideStart=now;}
  let item=anchorSlides[anchorSlideIndex];
@@ -545,7 +556,12 @@ $("exportBtn").onclick=async()=>{
    const len=Math.min(m.end-m.start,duration-m.start,buffer.duration);if(len>0){src.start(when+m.start,0,len);musicSources.push(src);musicNodes.push(gain);}
   }}
   // Restart the composition at the recording clock, not at the preview clock.
-  animTime=start;currentSlideIndex=-1;stopAnchorSlides();render();
+  animTime=start;currentSlideIndex=-1;stopAnchorSlides();
+  if(!anchorSlides.length && assets.anchor===anchorEl && anchorEl.readyState>=2){
+   anchorEl.loop=true;try{anchorEl.currentTime=0;}catch(e){}
+   const play=anchorEl.play();if(play&&play.catch)play.catch(()=>{});
+  }
+  render();
   if(typeof captureTrack.requestFrame==="function")captureTrack.requestFrame();
   const stop=()=>{if(recorder.state==="recording")recorder.stop()};
   // A timer also stops recording if animation frames are throttled in the background.
